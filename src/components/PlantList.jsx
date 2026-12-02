@@ -1,9 +1,13 @@
 import React from "react";
 import PlantCard from "./PlantCard";
 
-function PlantList() {
+function PlantList({plant_prop}) {
   return (
-    <ul className="cards">{/* render PlantCards components in here */}</ul>
+    <ul className="cards">
+      {plant_prop.map((plant) => (
+         <PlantCard key={plant_prop.id} plant={plant}/>
+      ))}
+    </ul>
   );
 }
 
