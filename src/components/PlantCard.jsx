@@ -1,12 +1,74 @@
 import React, { useState } from "react";
 
-function PlantCard({plant}) {
+function PlantCard({plant, onUpdatePlant, onDeletePlant}) {
   const [inStock, setInStock] = useState(true)
+  const [isEditing, setisEditing] = useState(false)
+  const [name, setName] = useState(plant.name)
+  const [image,setImage] = useState(plant.image)
+  const [price,setPrice] = useState(plant.price)
+
+  async function handleSubmit(event){
+      event.preventDefault()
+      const updated  = await onUpdatePlant({...plant, name,image,price})
+      if(updated){
+        setisEditing(false)
+      }
+  }
+
+  function handleCancel(){
+    setName(plant.name)
+    setImage(plant.image)
+    setPrice(plant.price)
+    setisEditing(false)
+  }
+
   return (
     <li className="card" data-testid="plant-item">
       <img src={plant.image} alt={plant.name} />
-      <h4>{plant.name}</h4>
-      <p>Price: {plant.price}</p>
+      {/* write my edit form : conditionally rendered = isEditing */}
+      {isEditing ? (
+          <form onSubmit={handleSubmit}>
+            <label>Name 
+              <input 
+                  type="text"
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                  required
+              />
+            </label>
+            <label>Image URL 
+              <input 
+                  type="text"
+                  value={image}
+                  onChange={(event) => setImage(event.target.value)}
+                  required
+              />
+            </label>
+           <label>Price 
+              <input 
+                  type="number"
+                  step="0.01"
+                  value={price}
+                  onChange={(event) => setPrice(event.target.value)}
+                  required
+              />
+            </label>
+            <button type="submit">Update Plant</button>
+            <button type="button" onClick={handleCancel}>Cancel</button>
+          </form>
+
+      ) : (
+       <>
+           <h4>{plant.name}</h4>
+           <p>Price: {plant.price}</p>
+           <button type="button" onClick={() => setisEditing(true)}>Edit</button>
+       </>
+
+      )}
+
+      {/* delete button */}
+      <button type="button" onClick={() => onDeletePlant(plant.id)}>Delete</button>
+  
       {inStock ? (
         <button className="primary" onClick={() => setInStock(false)}>In Stock</button>
       ) : (
