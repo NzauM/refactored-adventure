@@ -5,12 +5,13 @@ export const PlantContext= createContext(null)
 
 export function PlantProvider({children}){
     const [error, setError] = useState("")
-    const{fetchedData:plants, setFetchedData:setPlants} = useFetch("http://localhost:6001/plants")
+    const{fetchedData:plants, setFetchedData:setPlants} = useFetch("https://plantsy-backend.vercel.app/plants")
     const{fetchedData: jokes, setFetchedData: setJokes} = useFetch("https://v2.jokeapi.dev/joke/Any?format=json")
     // const{fetchedData: plants, setFetchedData: setPlants} = useFetch("http://localhost:6001/plants")
     //  const [plants, setPlants] = useState([])
     // Create all the data you want to share, could be functions, stateVariable, statesetter functions
     const randomWord = "REACT APP"
+    const PLANTS_URL = "https://plantsy-backend.vercel.app/plants"
     // useEffect(()=>{
     //   console.log(plants, "FETCHED DATA")
     // },[])
@@ -24,7 +25,7 @@ export function PlantProvider({children}){
         // utilize aysnc updates to add new plant to existing plants maintained in
         //state 
          try{
-           const response = await fetch(`http://localhost:6001/plants`,{
+           const response = await fetch(PLANTS_URL,{
             method: "POST",
             headers: {
               "Content-Type" : "application/json"
@@ -55,7 +56,7 @@ export function PlantProvider({children}){
     
       async function handleUpdatePlant(updatedPlant){
         try{
-           const response = await fetch(`http://localhost:6001/plants/${encodeURIComponent(updatedPlant.id)}`,{
+           const response = await fetch(`${PLANTS_URL}/${encodeURIComponent(updatedPlant.id)}`,{
             method: "PATCH",
             headers: {
               "Content-Type" : "application/json"
@@ -84,7 +85,7 @@ export function PlantProvider({children}){
       }
     async function handleDeletePlant(plantId){
     try{
-       const response  = await fetch(`http://localhost:6001/plants/${encodeURIComponent(plantId)}`, {
+       const response  = await fetch(`${PLANTS_URL}${encodeURIComponent(plantId)}`, {
         method: "DELETE"
        })
 

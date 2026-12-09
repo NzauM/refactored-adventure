@@ -13,7 +13,7 @@ function NewPlantForm({onAddPlant}) {
       image,
       price,
     }
-    fetch("http://localhost:6001/plants",{
+    fetch("https://plantsy-backend.vercel.app/plants",{
       method: "POST",
       headers: {
   "Content-Type": "application/json"

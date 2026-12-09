@@ -15,7 +15,7 @@ function PlantCard() {
 
   useEffect(()=>{
     console.log(id,"VALUE OF USEPARAMS HOOK")
-    fetch(`http://localhost:6001/plants/${id}`).then(data=>data.json()).then(data=>setPlant(data))
+    fetch(`https://plantsy-backend.vercel.app/plants/${id}`).then(data=>data.json()).then(data=>setPlant(data))
   },[id])
 
   const {handleDeletePlant,randomWord,handleUpdatePlant} = useContext(PlantContext)
