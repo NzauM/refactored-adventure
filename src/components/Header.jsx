@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router";
 
 function Header() {
   return (
@@ -9,6 +10,9 @@ function Header() {
           🌱
         </span>
       </h1>
+      <Link to={'/home'}>HOME</Link> <br />
+      <Link to={'/plants'}>VIEW PLANTS</Link> <br />
+      <Link to={'/addplant'}>ADD NEW PLANT</Link>
     </header>
   );
 }

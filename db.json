@@ -2,9 +2,63 @@
   "plants": [
     {
       "id": "1",
+      "name": "Aloe Veras",
+      "image": "./images/aloe.jpg",
+      "price": "20.99"
+    },
+    {
+      "id": "2",
       "name": "Aloe Vera",
       "image": "./images/aloe.jpg",
       "price": "20.99"
+    },
+    {
+      "id": "3953",
+      "name": "Pretty Plant",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXrFm4Mt89dnelDUHQtOI7wRZKlXBphBApo8oeARf5FL8rRgj7yzuJpOWj&s=10",
+      "price": "300"
+    },
+    {
+      "id": "9104",
+      "name": "New Plantsx",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXrFm4Mt89dnelDUHQtOI7wRZKlXBphBApo8oeARf5FL8rRgj7yzuJpOWj&s=10",
+      "price": "200"
+    },
+    {
+      "id": "28a7",
+      "name": "New Plant",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXrFm4Mt89dnelDUHQtOI7wRZKlXBphBApo8oeARf5FL8rRgj7yzuJpOWj&s=10",
+      "price": "45"
+    },
+    {
+      "id": "69f8",
+      "name": "Class Plant",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXrFm4Mt89dnelDUHQtOI7wRZKlXBphBApo8oeARf5FL8rRgj7yzuJpOWj&s=10",
+      "price": "500"
+    },
+    {
+      "id": "5f40",
+      "name": "Class Plant",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXrFm4Mt89dnelDUHQtOI7wRZKlXBphBApo8oeARf5FL8rRgj7yzuJpOWj&s=10",
+      "price": "500"
+    },
+    {
+      "id": "416a",
+      "name": "New Routing Plant",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXrFm4Mt89dnelDUHQtOI7wRZKlXBphBApo8oeARf5FL8rRgj7yzuJpOWj&s=10",
+      "price": "400"
+    },
+    {
+      "id": "85c5",
+      "name": "Progmattic Plant",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXrFm4Mt89dnelDUHQtOI7wRZKlXBphBApo8oeARf5FL8rRgj7yzuJpOWj&s=10",
+      "price": "45"
+    },
+    {
+      "id": "a41a",
+      "name": "Test Plant",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXrFm4Mt89dnelDUHQtOI7wRZKlXBphBApo8oeARf5FL8rRgj7yzuJpOWj&s=10",
+      "price": "370"
     }
   ]
 }
